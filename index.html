@@ -127,7 +127,7 @@ h2{font-size:30px;min-height:0;padding:0 0 28px 16px}h2 span:first-child{margin-
 .row{display:flex;gap:1.8cqw;align-items:flex-start}.row img{flex:var(--r) 1 0;min-width:0;width:0;height:auto}
 .row.ns{align-items:center}.row.bees img{mix-blend-mode:multiply;box-shadow:none}
 .gal>img.ns1{width:100%;height:auto}
-.cmp{display:grid;grid-template-columns:var(--c);gap:1.8cqw;align-items:stretch}.cmp .st{display:flex;flex-direction:column;gap:1.8cqw}.cmp img{width:100%;height:auto}.cmp img.fill{height:100%;object-fit:cover}
+.cmp{display:grid;grid-template-columns:var(--c);gap:1.8cqw;align-items:stretch}.cmp .st{display:flex;flex-direction:column;gap:1.8cqw}.cmp img{width:100%;height:auto}.cmp img.fill{height:auto;object-fit:cover}
 .hb{display:none;width:100%;max-width:1240px;margin:0 auto}.hb.on{display:block}
 .hbw{display:flex;align-items:flex-start;gap:3%;padding:0 12%}
 .hb .ph{width:9%;min-width:70px;height:auto;margin-top:-22px;flex:none}
@@ -152,7 +152,7 @@ h2{font-size:30px;min-height:0;padding:0 0 28px 16px}h2 span:first-child{margin-
 .hbw{width:72%;margin:0 auto;padding:0;justify-content:center;gap:4%;position:relative}.hb .ph{width:12%;min-width:70px}
 .hbt{flex:none}.hbs{position:absolute}
 @media (max-width:640px){.hbw{width:92%}.hb .ph{width:18%}.tix{min-height:60cqw}.cards img{width:48%}}
-.st>img.fill{flex:1;min-height:0;height:100%}
+.st>img.fill{flex:1;min-height:0;height:auto}
 
 .hero.h3{grid-template-columns:minmax(0,.5fr) minmax(0,.5fr);align-items:center;gap:4cqw}
 .hero.h3 .tx{margin:0}.hero.h3 .pi{width:80%}.hero.h3 .pi.wide{width:100%}
@@ -261,6 +261,7 @@ a.fb{display:block;text-decoration:none;color:inherit}a.fb .cv{display:block}
 
 .ol{position:relative;z-index:0;-webkit-text-stroke:0!important;paint-order:normal!important;text-shadow:none!important}
 .ol::before{content:attr(data-t);position:absolute;left:0;right:0;top:0;bottom:0;z-index:-1;pointer-events:none;color:#9c0434;-webkit-text-stroke:var(--sw) #9c0434;text-shadow:var(--sh);padding:inherit;text-align:inherit;white-space:inherit}
+@media (min-width:641px){.st>img.fill[alt^="Cintas de Bee"],.st>img.fill[alt^="Silla de director de Bee"]{flex:none;height:auto;align-self:flex-start}}
 </style>
 </head>
 <body>
