@@ -445,6 +445,17 @@ apply();fromHash();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 if(window.ResizeObserver){var ro=new ResizeObserver(fit);pns.forEach(function(p){ro.observe(p.querySelector('.in'))})}
 })();
+
+/* Contorno de titulos: anillo de text-shadow (igual en todos los navegadores, sin artefactos de text-stroke) */
+function olFix(){var els=document.querySelectorAll('.at,.ctt,.hbt h2');
+[].forEach.call(els,function(e){e.style.removeProperty('-webkit-text-stroke-width');e.style.removeProperty('text-shadow');e.style.removeProperty('paint-order')});
+[].forEach.call(els,function(e){var cs=getComputedStyle(e),w=parseFloat(cs.webkitTextStrokeWidth)||0;if(w<.5)return;
+var r=w/2,col=cs.webkitTextStrokeColor,base=cs.textShadow,n=28,a=[];
+for(var i=0;i<n;i++){var th=i*2*Math.PI/n;a.push((r*Math.cos(th)).toFixed(2)+'px '+(r*Math.sin(th)).toFixed(2)+'px 0 '+col)}
+if(base&&base!=='none')a.push(base);
+e.style.setProperty('-webkit-text-stroke-width','0','important');e.style.setProperty('text-shadow',a.join(','),'important')})}
+(function(){var tm;function run(){olFix()}run();window.addEventListener('load',run);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);
+window.addEventListener('resize',function(){clearTimeout(tm);tm=setTimeout(run,120)})})();
 </script>
 </body>
 </html>
