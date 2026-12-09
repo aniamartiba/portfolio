@@ -462,5 +462,43 @@ e.style.setProperty('--sw',e.dataset.sw+'px');e.style.setProperty('--sh',e.datas
 (function(){var tm;function run(){olFix()}run();window.addEventListener('load',run);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);
 window.addEventListener('resize',function(){clearTimeout(tm);tm=setTimeout(function(){[].forEach.call(document.querySelectorAll('.ol'),function(e){delete e.dataset.sw});run()},120)})})();
 </script>
+<style id="mfix">
+/* Solo móvil (v8). El ordenador no se toca. */
+@media (max-width:640px){
+/* 1 Home: subtítulo justo bajo el título */
+#home .sub{top:35%}
+/* 2 Sobre mí: orden en móvil, "¡Hola! Soy Ania" tras el lanyard y encima del texto */
+#sobre-mi .grid{display:flex;flex-direction:column}
+#sobre-mi .lc,#sobre-mi .rc{display:contents}
+#sobre-mi .lany{order:1;align-self:center}
+#sobre-mi .nx{order:2}
+#sobre-mi .lc>ul.pl{order:3}
+#sobre-mi .rc>h2{order:4;border-top:2px solid #111;padding-top:22px}
+#sobre-mi .rc>.sec:nth-of-type(1){order:5}
+#sobre-mi .lc>.sec{order:6}
+#sobre-mi .rc>.sec:nth-of-type(2){order:7}
+#sobre-mi .rc>.sec:nth-of-type(3){order:8}
+/* 3 Software: dos filas, sin que se solapen */
+.sw{flex-direction:column;align-items:center;gap:12px;padding:30px 12px 16px}
+.sw div{justify-content:center;flex-wrap:nowrap;gap:2vw}
+.sw img{flex:none;width:min(38px,10vw);height:min(38px,10vw)}
+#sobre-mi .lc>.sec{padding-bottom:24px}
+/* 4 Ilustración: margen bajo el borde rasgado */
+.il.ps{padding-top:76px}
+/* 5 Contacto: nada se sale de la carpeta ni de la pantalla */
+.cg{grid-template-columns:minmax(0,1fr)}
+.cl,.cr{min-width:0;max-width:100%}
+.cn{width:90%;max-width:100%;box-sizing:border-box;min-width:0;padding:28px 18px 24px}
+.cnt{font-size:clamp(20px,7.4vw,29px);overflow-wrap:anywhere}
+.cil{font-size:clamp(14px,4.8vw,19px);overflow-wrap:anywhere}
+.civ{max-width:100%;font-size:14px;overflow-wrap:anywhere}
+.ctt{font-size:clamp(22px,7.2vw,30px);padding-left:30px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.cf{max-width:100%;min-width:0}
+.cf input[type=text],.cf input[type=email],.cf input[type=tel],.cf textarea{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.cf fieldset{min-width:0;max-width:100%}
+.cpf legend{font-size:clamp(15px,5vw,19px)}
+.cfoot{max-width:100%}
+}
+</style>
 </body>
 </html>
